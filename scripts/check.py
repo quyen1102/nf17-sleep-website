@@ -24,11 +24,14 @@ class Page(HTMLParser):
         if tag == "img": assert "alt" in a, f"{self.path}: missing alt on {a}"
         self.refs += [a[key] for key in ("href", "src") if a.get(key)]
 
+EXTERNAL = {"https://github.com/quyen1102/nf17-sleep-website/issues", "https://policies.google.com/privacy", "https://policies.google.com/technologies/partner-sites"}
 parsed = {p.resolve(): Page(p) for p in pages}
 for path, page in parsed.items():
     assert page.lang in {"vi", "en"} and page.count == 1 and page.noindex, path
     for raw in page.refs:
         entry = urlsplit(raw)
+        if raw in EXTERNAL and path.parent.name in {"privacy", "support"}:
+            continue
         assert not entry.scheme and not entry.netloc, (path, raw, "unexpected external link in draft")
         target = (path.parent / entry.path).resolve() if entry.path else path
         if target.is_dir():

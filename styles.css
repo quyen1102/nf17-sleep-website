@@ -105,3 +105,4 @@ dialog::backdrop{background:#000c}dialog form{display:flex;justify-content:flex-
 @media(max-width:370px){.mark{gap:.35rem}.mark img{width:32px;height:32px}.hero{padding-top:2.3rem}h1{font-size:3rem}.hero .hero-art{aspect-ratio:1.01}.rule-strip a span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+.legal ul{color:var(--muted);padding-left:1.25rem}.legal li{margin-block:.5rem}.legal h2{font-size:1.5rem}
